@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Merry Christmas, Family!</title>
+    <meta
+      name="description"
+      content="A Christmas surprise for the family. Tap the parol to light it up."
+    />
+    <meta name="theme-color" content="#14123a" />
+    <!-- Link preview (Messenger, Facebook). Change the URLs to your own website. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="A Christmas surprise for the family" />
+    <meta
+      property="og:description"
+      content="Tap the parol to open your gift."
+    />
+    <meta property="og:url" content="https://YOUR-WEBSITE.com/" />
+    <meta property="og:image" content="https://YOUR-WEBSITE.com/photo.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@500;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Nunito, sans-serif;
+        background: linear-gradient(#14123a, #3b1d5e) fixed;
+        color: #fff8e7;
+        text-align: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
+      section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        padding: 28px 18px;
+      }
+      h1 {
+        font:
+          400 clamp(2.4rem, 10vw, 4.5rem)/1.15 Lobster,
+          cursive;
+        color: #ffd35c;
+        text-shadow: 0 0 24px #ff9d2e88;
+      }
+      p {
+        max-width: 34ch;
+        line-height: 1.6;
+        font-size: 1.1rem;
+      }
+      button {
+        font:
+          800 1rem Nunito,
+          sans-serif;
+        cursor: pointer;
+        border: 0;
+        border-radius: 40px;
+        padding: 14px 26px;
+        background: #e8334a;
+        color: #fff;
+      }
+      button:focus-visible {
+        outline: 3px solid #fff;
+      }
+      #parol {
+        background: none;
+        padding: 0;
+        width: min(70vw, 280px);
+        animation: swing 3s ease-in-out infinite;
+        transform-origin: top;
+      }
+      #parol svg {
+        width: 100%;
+        filter: drop-shadow(0 0 22px #ffb02e);
+      }
+      @keyframes swing {
+        0%,
+        100% {
+          transform: rotate(-6deg);
+        }
+        50% {
+          transform: rotate(6deg);
+        }
+      }
+      #gift {
+        display: none;
+      }
+      .photo {
+        width: min(80vw, 320px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        padding: 10px;
+        background: conic-gradient(#e8334a, #ffd35c, #1fa871, #4fc3f7, #e8334a);
+        animation: pop 1s cubic-bezier(0.3, 1.6, 0.5, 1);
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        background: #2a2060;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0) rotate(-180deg);
+        }
+      }
+      #wish {
+        min-height: 5em;
+        font-size: 1.25rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+      }
+      .note,
+      #wish {
+        width: min(100%, 520px);
+        max-width: 520px;
+        padding: 20px 22px;
+        border-radius: 20px;
+        font-weight: 800;
+      }
+      .note {
+        font-size: 1.3rem;
+        background: #fff8e7;
+        color: #3b1d5e;
+        box-shadow:
+          0 0 0 4px #ffd35c,
+          0 0 30px #ffb02e88;
+      }
+      #wish {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.45rem;
+        background: #c4213a;
+        color: #fff;
+        border: 3px dashed #ffd35c;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sky"></canvas>
+
+    <section id="intro">
+      <h1>Uy, family!<br />May surprise ako.</h1>
+      <button id="parol" aria-label="Light the parol">
+        <svg viewBox="0 0 200 230">
+          <path
+            d="M100 5 123 70 192 72 137 114 157 180 100 141 43 180 63 114 8 72 77 70Z"
+            fill="#ffd35c"
+            stroke="#e8334a"
+            stroke-width="6"
+          />
+          <circle cx="100" cy="103" r="28" fill="#e8334a" />
+          <circle cx="100" cy="103" r="13" fill="#fff8e7" />
+          <path
+            d="M43 180l-12 45M57 171v50M157 180l12 45M143 171v50"
+            stroke="#4fc3f7"
+            stroke-width="6"
+          />
+        </svg>
+      </button>
+      <p>Tap the parol to light it up.</p>
+    </section>
+
+    <section id="gift">
+      <h1>Maligayang Pasko<br />sa ating lahat!</h1>
+      <!-- CHANGE YOUR IMAGE: put your picture beside this file and name it photo.jpg -->
+      <div class="photo">
+        <img src="pic2.png" alt="Ato n Cho" onerror="this.alt = 'Ato n Cho'" />
+      </div>
+      <p class="note">
+        Ang saya na may pamilya akong katulad niyo. Salamat sa tawanan, sa
+        kulitan, at sa tulong kahit hindi ko hinihingi. Love you all. Merry
+        Christmas and Happy New Year!
+      </p>
+      <p id="wish" aria-live="polite">You have 10 gifts waiting.</p>
+      <button id="open">🎁 Open a gift</button>
+      <button id="music">🔔 Play Jingle Bells</button>
+    </section>
+
+    <script>
+      const $ = (id) => document.getElementById(id),
+        c = $("sky"),
+        x = c.getContext("2d");
+      let bits = [],
+        lit = false;
+      const size = () => {
+        c.width = innerWidth;
+        c.height = innerHeight;
+      };
+      size();
+      addEventListener("resize", size);
+      const snow = Array.from({ length: 90 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 3 + 1,
+      }));
+
+      function boom(px, py) {
+        const col = ["#ffd35c", "#e8334a", "#1fa871", "#4fc3f7", "#ff8ad4"][
+          (Math.random() * 5) | 0
+        ];
+        for (let i = 0; i < 50; i++) {
+          const a = (i / 50) * 6.283,
+            s = Math.random() * 5 + 1;
+          bits.push({
+            x: px,
+            y: py,
+            vx: Math.cos(a) * s,
+            vy: Math.sin(a) * s,
+            life: 70,
+            col,
+          });
+        }
+      }
+      const rand = () =>
+        boom(Math.random() * c.width, Math.random() * c.height * 0.6);
+
+      (function draw() {
+        x.clearRect(0, 0, c.width, c.height);
+        x.globalAlpha = 0.8;
+        x.fillStyle = "#fff";
+        for (const f of snow) {
+          f.y = (f.y + f.r * 0.0006) % 1;
+          x.beginPath();
+          x.arc(f.x * c.width, f.y * c.height, f.r, 0, 7);
+          x.fill();
+        }
+        bits = bits.filter((b) => b.life-- > 0);
+        for (const b of bits) {
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.05;
+          x.globalAlpha = b.life / 70;
+          x.fillStyle = b.col;
+          x.fillRect(b.x, b.y, 4, 4);
+        }
+        requestAnimationFrame(draw);
+      })();
+
+      $("parol").onclick = () => {
+        if (lit) return;
+        lit = true;
+        $("intro").style.display = "none";
+        $("gift").style.display = "flex";
+        scrollTo(0, 0);
+        for (let i = 0; i < 8; i++) setTimeout(rand, i * 300);
+        play();
+      };
+      addEventListener("pointerdown", (e) => {
+        if (lit && e.target.tagName !== "BUTTON") boom(e.clientX, e.clientY);
+      });
+
+      const wishes = [
+        "Sana laging malusog at ligtas ang buong pamilya natin.",
+        "Sana mas marami pa tayong salo-salo na kumpleto tayo.",
+        "Kahit magkakalayo, sana hindi tayo magkalimutan.",
+        "Salamat kina Mama at Papa. Kayo ang dahilan kung bakit buo tayo.",
+        "Sana mapatawad na natin ang mga lumang tampuhan.",
+        "Para sa mga kapatid at pinsan: kakampi niyo ako, kahit nang-aasar.",
+        "Sana humaba pa ang kwentuhan natin pagkatapos kumain.",
+        "Kung may problema ka, tandaan mong may pamilya kang uuwian.",
+        "Sana lumaki ang mga bata na ramdam na mahal sila ng lahat.",
+        "Kayo ang paborito kong regalo. Mahal ko kayo, pamilya!",
+      ];
+      let n = 0;
+      $("open").onclick = () => {
+        $("wish").textContent = wishes[n];
+        n = (n + 1) % wishes.length;
+        $("open").textContent = n
+          ? "🎁 Open the next gift"
+          : "🎁 Open them again";
+        rand();
+        rand();
+      };
+
+      let audio,
+        playing = false;
+      function play() {
+        if (playing) return;
+        playing = true;
+        audio =
+          audio || new (window.AudioContext || window.webkitAudioContext)();
+        const E = 659,
+          G = 784,
+          C = 523,
+          D = 587,
+          F = 698;
+        const song = [
+          [E, 1],
+          [E, 1],
+          [E, 2],
+          [E, 1],
+          [E, 1],
+          [E, 2],
+          [E, 1],
+          [G, 1],
+          [C, 1],
+          [D, 1],
+          [E, 4],
+          [F, 1],
+          [F, 1],
+          [F, 1],
+          [F, 1],
+          [F, 1],
+          [E, 1],
+          [E, 1],
+          [E, 1],
+          [G, 1],
+          [G, 1],
+          [F, 1],
+          [D, 1],
+          [C, 4],
+        ];
+        let t = audio.currentTime + 0.1;
+        for (const [f, d] of song) {
+          const o = audio.createOscillator(),
+            g = audio.createGain();
+          o.type = "triangle";
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.2, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + d * 0.24);
+          o.connect(g).connect(audio.destination);
+          o.start(t);
+          o.stop(t + d * 0.25);
+          t += d * 0.25;
+        }
+        setTimeout(() => (playing = false), (t - audio.currentTime) * 1000);
+      }
+      $("music").onclick = play;
+    </script>
+  </body>
+</html>
