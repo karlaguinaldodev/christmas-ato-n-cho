@@ -3,15 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Merry Christmas, Family!</title>
+    <title>Merry Christmas from Ato n Cho!</title>
+    <meta
+      name="description"
+      content="A Christmas surprise from Ato n Cho. Tap the parol to open your gift."
+    />
+    <meta name="theme-color" content="#14123a" />
     <!-- Link preview (Messenger, Facebook) -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://karlaguinaldodev.github.io/christmas-ato-n-cho/" />
-<meta property="og:title" content="Merry Christmas, Family! From Ato n Cho!" />
-<meta property="og:description" content="Tap the parol to open your gift." />
-<meta property="og:image" content="https://karlaguinaldodev.github.io/christmas-ato-n-cho/pic2.png" />
-<meta name="twitter:card" content="summary_large_image" />
-    
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://karlaguinaldodev.github.io/christmas-ato-n-cho/"
+    />
+    <meta property="og:title" content="Merry Christmas from Ato n Cho!" />
+    <meta
+      property="og:description"
+      content="Tap the parol to open your gift."
+    />
+    <meta
+      property="og:image"
+      content="https://karlaguinaldodev.github.io/christmas-ato-n-cho/pic2.png?v=3"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <link
       href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@500;800&display=swap"
@@ -155,7 +167,7 @@
     <canvas id="sky"></canvas>
 
     <section id="intro">
-      <h1>Uy, family!<br />May surprise ako.</h1>
+      <h1>Hey, you!<br />I got you something.</h1>
       <button id="parol" aria-label="Light the parol">
         <svg viewBox="0 0 200 230">
           <path
@@ -177,15 +189,14 @@
     </section>
 
     <section id="gift">
-      <h1>Maligayang Pasko<br />sa ating lahat!</h1>
-      <!-- CHANGE YOUR IMAGE: put your picture beside this file and name it photo.jpg -->
-      <div class="photo">
-        <img src="pic2.png" alt="Ato n Cho" onerror="this.alt = 'Ato n Cho'" />
-      </div>
+      <h1>Merry Christmas,<br />everyone!</h1>
+      <!-- CHANGE YOUR IMAGE: replace pic2.png -->
+      <div class="photo"><img src="pic2.png" alt="Ato n Cho" /></div>
       <p class="note">
-        Ang saya na may pamilya akong katulad niyo. Salamat sa tawanan, sa
-        kulitan, at sa tulong kahit hindi ko hinihingi. Love you all. Merry
-        Christmas and Happy New Year!
+        Hey, I made this little page because a plain “Merry Christmas” didn’t
+        feel like enough. I’m glad you’re part of my life, even if we don’t talk
+        as much as we should. I hope you’re okay, and I hope this Christmas is
+        good to you. From Ato n Cho
       </p>
       <p id="wish" aria-live="polite">You have 10 gifts waiting.</p>
       <button id="open">🎁 Open a gift</button>
@@ -266,16 +277,16 @@
       });
 
       const wishes = [
-        "Sana laging malusog at ligtas ang buong pamilya natin.",
-        "Sana mas marami pa tayong salo-salo na kumpleto tayo.",
-        "Kahit magkakalayo, sana hindi tayo magkalimutan.",
-        "Salamat kina Mama at Papa. Kayo ang dahilan kung bakit buo tayo.",
-        "Sana mapatawad na natin ang mga lumang tampuhan.",
-        "Para sa mga kapatid at pinsan: kakampi niyo ako, kahit nang-aasar.",
-        "Sana humaba pa ang kwentuhan natin pagkatapos kumain.",
-        "Kung may problema ka, tandaan mong may pamilya kang uuwian.",
-        "Sana lumaki ang mga bata na ramdam na mahal sila ng lahat.",
-        "Kayo ang paborito kong regalo. Mahal ko kayo, pamilya!",
+        "Stay healthy this year, okay?",
+        "I hope that thing you’ve been waiting for finally happens.",
+        "Hope you get some really good news soon.",
+        "More laughs for you, the kind that make your stomach hurt.",
+        "Get some sleep. You’ve earned it.",
+        "More money coming in, less going out!",
+        "I hope you’re always around people who treat you right.",
+        "If this year was heavy, I hope the next one is lighter.",
+        "May there always be good food on your table.",
+        "Last one: be happy. Merry Christmas!",
       ];
       let n = 0;
       $("open").onclick = () => {
